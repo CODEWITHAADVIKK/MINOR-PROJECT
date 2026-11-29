@@ -18,6 +18,10 @@ class StationDB(Base):
     corridor = Column(String(50))
     platforms = Column(Integer, default=4)
     congestion_index = Column(Float, default=0.2)
+    data_origin = Column(String(20), default="unknown", index=True)
+    data_source = Column(String(100), default="unknown")
+    observed_at = Column(DateTime, nullable=True)
+    generated_at = Column(DateTime, nullable=True)
 
 class SectionDB(Base):
     __tablename__ = "sections"
@@ -31,6 +35,10 @@ class SectionDB(Base):
     base_capacity = Column(Integer, default=60)
     current_congestion = Column(Float, default=0.3)
     weather = Column(String(30), default="Clear")
+    data_origin = Column(String(20), default="unknown", index=True)
+    data_source = Column(String(100), default="unknown")
+    observed_at = Column(DateTime, nullable=True)
+    generated_at = Column(DateTime, nullable=True)
 
 class TrainDB(Base):
     __tablename__ = "trains"
@@ -43,6 +51,10 @@ class TrainDB(Base):
     base_dwell_min = Column(Float, default=5.0)
     recovery_factor = Column(Float, default=0.6)
     route_json = Column(Text, nullable=False)
+    data_origin = Column(String(20), default="unknown", index=True)
+    data_source = Column(String(100), default="unknown")
+    observed_at = Column(DateTime, nullable=True)
+    generated_at = Column(DateTime, nullable=True)
 
 class OperationalEventDB(Base):
     __tablename__ = "operational_events"
@@ -73,6 +85,10 @@ class OperationalEventDB(Base):
     recovery_min = Column(Float, default=0.0)
     distance_from_origin_km = Column(Float, default=0.0)
     remaining_distance_km = Column(Float, default=0.0)
+    data_origin = Column(String(20), default="unknown", index=True)
+    data_source = Column(String(100), default="unknown")
+    observed_at = Column(DateTime, nullable=True)
+    generated_at = Column(DateTime, nullable=True)
 
 class AlertDB(Base):
     __tablename__ = "alerts"
@@ -86,3 +102,7 @@ class AlertDB(Base):
     probability = Column(Float, default=0.8)
     confidence = Column(Float, default=0.85)
     timestamp = Column(DateTime, default=datetime.utcnow)
+    data_origin = Column(String(20), default="unknown", index=True)
+    data_source = Column(String(100), default="unknown")
+    observed_at = Column(DateTime, nullable=True)
+    generated_at = Column(DateTime, nullable=True)

@@ -12,14 +12,17 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 
-from app.config import settings
-from app.database import init_and_seed_db, get_model_pipeline, get_digital_twin, SessionLocal
+from app.config import settings, validate_data_mode
+import app.database as db_mod
+from app.database import init_and_seed_db, get_model_pipeline, get_digital_twin, get_live_data_status
 from app.models_db import StationDB
+from app.provenance import build_provenance, utc_now
 from app.routes import trains, stations, network, predictions, whatif, alerts, analytics, model_intel, data_health, demo
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    print("[INFO] Initializing RAILCAST AI Engine...")
+    validate_data_mode(settings.DATA_MODE)
+    print(f"[INFO] Initializing RAILCAST AI Engine (DATA_MODE={settings.DATA_MODE})...")
     init_and_seed_db()
     print("[INFO] RAILCAST AI Engine initialized and ready.")
     yield
@@ -70,12 +73,37 @@ def root():
 
 @app.get(f"{settings.API_PREFIX}/health")
 def health_check():
-    db = SessionLocal()
+    db = db_mod.SessionLocal()
     try:
-        stn_count = db.query(StationDB).count()
+        origin = "demo" if settings.DATA_MODE == "demo" else "live"
+        stn_count = db.query(StationDB).filter(StationDB.data_origin == origin).count()
         db_status = "CONNECTED" if stn_count > 0 else "EMPTY"
+        if settings.DATA_MODE == "demo":
+            prov = build_provenance(
+                mode="demo",
+                status="available" if stn_count > 0 else "unavailable",
+                data_origin="demo",
+                data_source="synthetic simulator",
+                generated_at=utc_now(),
+                reason=None if stn_count > 0 else "Demo database has not been seeded yet.",
+            )
+        else:
+            live_status, latest_obs, age_seconds, reason = get_live_data_status(db)
+            prov = build_provenance(
+                mode="live",
+                status=live_status,
+                data_origin="live" if live_status in {"available", "stale"} else "unknown",
+                observed_at=latest_obs,
+                age_seconds=age_seconds,
+                reason=reason,
+            )
     except Exception as e:
         db_status = f"ERROR: {e}"
+        prov = build_provenance(
+            mode=settings.DATA_MODE,
+            status="unavailable",
+            reason=f"Database error: {e}",
+        )
     finally:
         db.close()
 
@@ -87,9 +115,20 @@ def health_check():
         "system": settings.PROJECT_NAME,
         "version": settings.VERSION,
         "model_version": settings.MODEL_VERSION,
+        "data_mode": settings.DATA_MODE,
+        "data_status": prov["status"],
+        "is_demo": prov["is_demo"],
+        "data_origin": prov["data_origin"],
+        "data_source": prov["data_source"],
+        "observed_at": prov["observed_at"],
+        "generated_at": prov["generated_at"],
+        "age_seconds": prov["age_seconds"],
+        "stale_after_seconds": prov["stale_after_seconds"],
+        "reason": prov["reason"],
+        "live_feed_configured": bool(settings.LIVE_FEED_URL),
         "database": db_status,
         "model_loaded": bool(model is not None and getattr(model, "is_trained", False)),
-        "digital_twin_active": bool(twin is not None)
+        "digital_twin_active": bool(twin is not None),
     }
 
 if __name__ == "__main__":

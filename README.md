@@ -27,9 +27,13 @@ RAILCAST AI (RAILYATRA) is an advanced AI-driven railway ETA forecasting and ope
 ### 1. Backend Setup (FastAPI + ML Engine)
 ```bash
 cd backend
+cp .env.example .env        # defaults to DATA_MODE=live
 pip install -r requirements.txt
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
+- **Data Modes (`DATA_MODE`):**
+  - `DATA_MODE=live` *(default)*: Fails closed when no live railway feed is configured (`LIVE_FEED_URL` unset) and returns `status: "unavailable"` instead of synthetic data. If live observations are older than `LIVE_STALE_AFTER_SECONDS` (default `300`), responses are marked `status: "stale"` with `observed_at` and `age_seconds`.
+  - `DATA_MODE=demo`: Seeds a separate demo SQLite database (`railcast_demo.db`) with synthetic simulator data and marks all responses with `mode: "demo"`, `is_demo: true`, and `data_source: "synthetic simulator"`.
 - **API Swagger Docs:** `http://localhost:8000/docs`
 - **Health Check:** `http://localhost:8000/api/v1/health`
 
@@ -41,7 +45,7 @@ npm install
 npm run dev
 ```
 - **Live Dashboard:** `http://localhost:5173/`
-- The frontend shows a yellow **DEMO MODE** banner if the backend is unreachable.
+- The frontend reads `data_mode` and `data_status` from `/api/v1/health` and displays a persistent **DEMO DATA**, **STALE DATA**, **LIVE DATA UNAVAILABLE**, or **BACKEND UNREACHABLE** banner accordingly.
 
 ### 3. Run Tests
 ```bash

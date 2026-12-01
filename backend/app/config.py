@@ -51,8 +51,12 @@ class Settings:
     # Staleness threshold for live observations in seconds (default: 300s / 5 min)
     LIVE_STALE_AFTER_SECONDS: int = int(os.getenv("LIVE_STALE_AFTER_SECONDS", "300"))
 
-    # Optional external live railway feed URL (none configured by default)
+    # Optional external live railway feed configuration (none configured by default)
     LIVE_FEED_URL: Optional[str] = os.getenv("LIVE_FEED_URL", "").strip() or None
+    LIVE_FEED_API_KEY: Optional[str] = os.getenv("LIVE_FEED_API_KEY", "").strip() or None
+    LIVE_FEED_TIMEOUT_SECONDS: float = float(os.getenv("LIVE_FEED_TIMEOUT_SECONDS", "10.0"))
+    LIVE_FEED_POLL_INTERVAL_SECONDS: int = int(os.getenv("LIVE_FEED_POLL_INTERVAL_SECONDS", "60"))
+    LIVE_FEED_PROVIDER_NAME: str = os.getenv("LIVE_FEED_PROVIDER_NAME", "standard_rest").strip().lower()
 
     # Separate demo and live SQLite databases so untagged/demo rows never leak into live mode
     DATABASE_URL: str = os.getenv(

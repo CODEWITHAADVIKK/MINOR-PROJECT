@@ -126,6 +126,7 @@ def health_check():
         "stale_after_seconds": prov["stale_after_seconds"],
         "reason": prov["reason"],
         "live_feed_configured": bool(settings.LIVE_FEED_URL),
+        "live_provider_name": settings.LIVE_FEED_PROVIDER_NAME if settings.LIVE_FEED_URL else None,
         "database": db_status,
         "model_loaded": bool(model is not None and getattr(model, "is_trained", False)),
         "digital_twin_active": bool(twin is not None),

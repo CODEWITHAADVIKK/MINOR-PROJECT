@@ -23,3 +23,29 @@ __pycache__/
 
 # Temporary backup
 frontend_backup/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local databases
+*.db
+
+# Environment variables
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Frontend dependencies
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.vscode/
+
+# Local backup
+frontend_backup/

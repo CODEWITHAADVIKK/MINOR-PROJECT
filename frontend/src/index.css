@@ -1,259 +1,134 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
-/* Formal Enterprise White & Indian Railways Blue Theme */
+@theme {
+  --color-ivory: #F5EBDD;
+  --color-champagne: #F8EFE1;
+  --color-cream: #FAF5ED;
+  --color-ivory-pure: #FFFDF9;
+  --color-burgundy: #3A1014;
+  --color-wine: #521C20;
+  --color-charcoal: #251A18;
+  --color-muted-brown: #604C43;
+  --color-outline-soft: #8A766E;
+  --color-outline-warm: #D9C7B2;
+  --color-amber: #D99A58;
+  --color-gold: #C58C49;
+  --color-sand: #E8D7C0;
+  --color-terracotta: #B76C45;
+  --color-sage: #56846A;
+  --color-sage-bg: #E7EFEA;
+  --color-sage-text: #254332;
+
+  --font-display: "Oswald", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --radius-glass: 20px;
+  --radius-card: 24px;
+}
+
 :root {
-  --bg-page: #f8fafc;
-  --bg-header: #0f172a;
-  --bg-card: #ffffff;
-  --border-card: #e2e8f0;
-  --text-dark: #0f172a;
-  --text-muted: #475569;
-  --railway-blue: #003366;
-  --accent-sky: #0284c7;
-  --accent-emerald: #059669;
-  --accent-amber: #d97706;
-  --accent-rose: #e11d48;
+  color-scheme: light;
+  --glass-bg: rgba(250, 245, 237, 0.78);
+  --glass-bg-strong: rgba(250, 245, 237, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.62);
+  --glass-shadow: 0 24px 56px -14px rgba(37, 26, 24, 0.14), 0 4px 16px -4px rgba(58, 16, 20, 0.06);
+  --glass-shadow-soft: 0 14px 36px -10px rgba(37, 26, 24, 0.1);
 }
 
-/* Midnight Dark Theme Overrides */
-.theme-dark, .dark {
-  --bg-page: #0b0f19;
-  --bg-header: #0f172a;
-  --bg-card: #111827;
-  --border-card: #1f293d;
-  --text-dark: #f8fafc;
-  --text-muted: #9ca3af;
-  --railway-blue: #38bdf8;
-  --accent-sky: #06b6d4;
-  --accent-emerald: #10b981;
-  --accent-amber: #f59e0b;
-  --accent-rose: #f43f5e;
-}
-
-* {
-  box-sizing: border-box;
+html {
+  scroll-behavior: smooth;
+  background-color: #F5EBDD;
 }
 
 body {
-  background-color: var(--bg-page);
-  color: var(--text-dark);
-  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-  overflow-x: hidden;
-  line-height: 1.5;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  background-color: #F5EBDD;
+  color: #251A18;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
 }
 
-code, pre, .font-mono {
-  font-family: 'JetBrains Mono', monospace;
+/* Liquid Glassmorphism surfaces */
+.glass-champagne {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-page);
-}
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #0284c7;
+.glass-champagne-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--glass-shadow-soft);
 }
 
-/* Formal Enterprise UI Utilities */
-.formal-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-card);
-  border-radius: 14px;
-  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.05);
-  transition: all 0.2s ease;
+.glass-subtle {
+  background: rgba(250, 245, 237, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
-.formal-card:hover {
-  box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.1);
-  border-color: #cbd5e1;
+/* Golden-hour editorial filmic grading overlay for photography */
+.hero-photo-grade {
+  filter: contrast(1.03) saturate(0.95) sepia(0.08);
 }
 
-.glass-panel {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-card);
-  border-radius: 14px;
-  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.06);
-  color: var(--text-dark);
-}
-
-/* Contrast Preservation: In Formal (White) Theme, headings/labels inside cards without a dark background must be dark */
-:root:not(.theme-dark):not(.dark) .glass-panel h1.text-white,
-:root:not(.theme-dark):not(.dark) .glass-panel h2.text-white,
-:root:not(.theme-dark):not(.dark) .glass-panel h3.text-white,
-:root:not(.theme-dark):not(.dark) .glass-panel h4.text-white,
-:root:not(.theme-dark):not(.dark) .glass-panel td.text-white,
-:root:not(.theme-dark):not(.dark) .glass-panel th.text-white,
-:root:not(.theme-dark):not(.dark) .glass-panel span.text-white:not([class*="bg-"]):not(.badge-rose):not(.badge-emerald):not(.badge-amber):not(.badge-cyan):not(.badge-violet),
-:root:not(.theme-dark):not(.dark) .glass-panel p.text-white {
-  color: var(--text-dark) !important;
-}
-
-:root:not(.theme-dark):not(.dark) .glass-panel .text-gray-300:not([class*="bg-[#111827]"] *):not([class*="bg-slate-900"] *):not([class*="bg-slate-800"] *):not([class*="bg-blue-900"] *) {
-  color: var(--text-muted) !important;
-}
-
-:root:not(.theme-dark):not(.dark) .glass-panel .text-gray-400:not([class*="bg-[#111827]"] *):not([class*="bg-slate-900"] *):not([class*="bg-slate-800"] *):not([class*="bg-blue-900"] *) {
-  color: #475569 !important;
-}
-
-/* Badges */
-.badge-cyan {
-  background: #e0f2fe;
-  color: #0369a1;
-  border: 1px solid #bae6fd;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.theme-dark .badge-cyan {
-  background: rgba(14, 165, 233, 0.15);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-}
-
-.badge-emerald {
-  background: #d1fae5;
-  color: #047857;
-  border: 1px solid #a7f3d0;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.theme-dark .badge-emerald {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  border: 1px solid rgba(52, 211, 153, 0.3);
-}
-
-.badge-amber {
-  background: #fef3c7;
-  color: #b45309;
-  border: 1px solid #fde68a;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.theme-dark .badge-amber {
-  background: rgba(245, 158, 11, 0.15);
-  color: #fbbf24;
-  border: 1px solid rgba(251, 191, 36, 0.3);
-}
-
-.badge-rose {
-  background: #ffe4e6;
-  color: #be123c;
-  border: 1px solid #fecdd3;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.theme-dark .badge-rose {
-  background: rgba(244, 63, 94, 0.15);
-  color: #fb7185;
-  border: 1px solid rgba(251, 113, 133, 0.3);
-}
-
-.badge-violet {
-  background: #f3e8ff;
-  color: #6b21a8;
-  border: 1px solid #e9d5ff;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.theme-dark .badge-violet {
-  background: rgba(168, 85, 247, 0.15);
-  color: #c084fc;
-  border: 1px solid rgba(192, 132, 252, 0.3);
-}
-
-.scrollbar-none {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-
-.pulse-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 10px #10b981;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+/* Signature gentle float animation */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
   }
-  70% {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+/* Subtle pulsing node for Digital Twin map */
+@keyframes pulseRing {
+  0% {
     transform: scale(1);
-    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+    opacity: 0.65;
   }
   100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    transform: scale(2.4);
+    opacity: 0;
   }
 }
 
-.glow-hover:hover {
-  border-color: #0284c7;
+.animate-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 2.8s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
 }
 
-.tab-btn {
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.875rem;
-  color: #cbd5e1;
-  background: transparent;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-  flex-shrink: 0;
+/* Scrollbar styling for horizontal mobile feature bar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-.tab-btn:focus-visible {
-  outline: 2px solid #38bdf8;
-  outline-offset: 2px;
+/* Custom hairline divider */
+.editorial-rule {
+  background: linear-gradient(90deg, #3A1014 0%, rgba(58, 16, 20, 0.25) 100%);
 }
 
-.tab-btn.active {
-  color: #ffffff;
-  background: #0284c7;
-  border-color: #38bdf8;
-  box-shadow: 0 2px 8px -1px rgba(2, 132, 199, 0.4);
-}
-
-.tab-btn:hover:not(.active) {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.12);
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-gentle,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
 }

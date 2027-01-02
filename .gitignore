@@ -26,3 +26,4 @@ models_registry/TEST-*.joblib
 # IDE & temporary backups
 .vscode/
 frontend_backup/
+*.tsbuildinfo
